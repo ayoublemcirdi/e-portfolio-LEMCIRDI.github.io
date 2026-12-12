@@ -102,7 +102,6 @@ window.I18N = {
     'skills.g3': 'Outils &amp; systèmes',
     'skills.g4': 'IA &amp; productivité',
     'skills.g5': 'Savoir-être',
-    'skills.todoAi': '[À compléter : autres outils d’IA utilisés]',
     'skills.s1': 'Travail en équipe',
     'skills.s2': 'Gestion de projet',
     'skills.s3': 'Résolution de problèmes',
@@ -118,9 +117,8 @@ window.I18N = {
     'edu.t2': 'Classes préparatoires scientifiques (CPGE)',
     'edu.s2': 'MPSI / MP · Maroc',
     'edu.b2': 'Formation intensive de deux ans en mathématiques et physique, développant rigueur, analyse et résolution de problèmes. Projet de recherche TIPE sur les fibres optiques et l’effet Faraday.',
-    'edu.d3': '[Année]',
     'edu.t3': 'Baccalauréat',
-    'edu.s3': '[À compléter : filière, lycée, ville, mention]',
+    'edu.s3': 'Filière Sciences Mathématiques A · Lycée Omar Ibn Abdelaziz, Oujda, Maroc',
 
     'pitch.title': 'Quelques minutes pour me découvrir.',
     'pitch.desc': 'Une introduction à mon parcours d’ingénieur, à mes motivations et aux opportunités que je souhaite explorer.',
