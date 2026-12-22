@@ -6,7 +6,7 @@
   <title>Ayoub Lemcirdi, Engineering Student | Computer Science · ENSEEIHT</title>
   <meta name="description" content="Portfolio of Ayoub Lemcirdi, Digital Sciences engineering student at ENSEEIHT (Toulouse INP). Projects in Ada, MATLAB and scientific computing, skills, education and contact. Available in French and English.">
   <meta name="author" content="Ayoub Lemcirdi">
-  <meta name="theme-color" content="#1f3fe6">
+  <meta name="theme-color" content="#070305">
   <link rel="canonical" href="https://ayoublemcirdi.github.io/e-portfolio-LEMCIRDI.github.io/">
 
   <meta property="og:type" content="profile">
@@ -37,9 +37,10 @@
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <canvas id="field" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="#top">Ayoub Lemcirdi</a>
       <nav class="nav" id="site-nav" aria-label="Main">
@@ -61,36 +62,97 @@
 
   <main id="main">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1 id="hero-title">
-            <span class="hero-hello" data-i18n="hero.hello">Hello, I’m</span>
-            <span class="hero-name">Ayoub Lemcirdi</span>
-          </h1>
-          <p class="hero-role" data-i18n="hero.role">Engineering Student | Computer Science</p>
-          <p class="hero-intro" data-i18n="hero.intro">I’m in my first year of Digital Sciences at ENSEEIHT, in Toulouse, after two years of preparatory classes in Morocco. I like programming, modelling and working out what a signal is saying. Data and AI are where I want to go next.</p>
-          <div class="hero-actions">
-            <a class="btn btn-white" href="#projects" data-i18n="hero.ctaProjects">See my projects</a>
-            <a class="btn btn-line" href="assets/docs/CV_Ayoub_Lemcirdi_EN.pdf" data-cv target="_blank" rel="noopener" data-i18n="hero.ctaCv">Résumé (PDF)</a>
-            <a class="btn btn-line" href="https://www.linkedin.com/in/ayoub-lemcirdi-72769b342/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </div>
-        </div>
-        <div class="hero-photo">
-          <picture>
-            <source type="image/webp" srcset="assets/img/portrait-bw-400.webp 400w, assets/img/portrait-bw.webp 680w" sizes="(max-width: 860px) 60vw, 420px">
-            <img src="assets/img/portrait-bw.jpg" width="680" height="850" alt="Ayoub Lemcirdi" fetchpriority="high">
-          </picture>
+    <!-- Each .page is shown on its own; assets/js/main.js switches between them. -->
+
+    <!-- ============ HOME ============ -->
+    <section class="page is-active" id="top" data-title="nav.home" aria-labelledby="hero-title">
+      <div class="stage" id="stage">
+        <h1 id="hero-title" class="stage-name" tabindex="-1"><span class="sr-only">Ayoub Lemcirdi</span><span class="stage-first" aria-hidden="true"><i style="--n:0">A</i><i style="--n:1">y</i><i style="--n:2">o</i><i style="--n:3">u</i><i style="--n:4">b</i></span><span class="stage-last" aria-hidden="true"><i style="--n:3">L</i><i style="--n:4">e</i><i style="--n:5">m</i><i style="--n:6">c</i><i style="--n:7">i</i><i style="--n:8">r</i><i style="--n:9">d</i><i style="--n:10">i</i></span></h1>
+        <picture class="stage-photo">
+          <source type="image/webp" srcset="assets/img/portrait-cutout.webp">
+          <img src="assets/img/portrait-cutout.png" width="810" height="840" alt="" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="wrap intro">
+        <p class="hero-role" data-i18n="hero.role">Engineering Student | Computer Science</p>
+        <p class="hero-intro" data-i18n="hero.intro">I’m in my first year of Digital Sciences at ENSEEIHT, in Toulouse, after two years of preparatory classes in Morocco. I like programming, modelling and working out what a signal is saying. Data and AI are where I want to go next.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#projects" data-i18n="hero.ctaProjects">See my projects</a>
+          <a class="btn btn-line" href="assets/docs/CV_Ayoub_Lemcirdi_EN.pdf" data-cv target="_blank" rel="noopener" data-i18n="hero.ctaCv">Résumé (PDF)</a>
+          <a class="btn btn-line" href="https://www.linkedin.com/in/ayoub-lemcirdi-72769b342/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
-      <!-- The bottom edge of the hero is a vibrating string (assets/js/string.js) -->
-      <canvas class="string" data-string aria-hidden="true"></canvas>
+      <nav class="wrap overview" aria-label="Overview" data-i18n-aria="home.overview">
+        <a class="overview-title" href="#projects"><h2 data-i18n="nav.projects">Projects</h2><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <div class="showcase" id="showcase"></div>
+        <div class="tiles">
+          <a class="tile" href="#education">
+            <svg class="route" viewBox="0 0 320 170" aria-hidden="true"><path class="route-path" d="M70 138C84 78 150 34 246 38"/><path class="route-light" pathLength="100" d="M70 138C84 78 150 34 246 38"/><circle cx="70" cy="138" r="6"/><circle cx="246" cy="38" r="6"/><text x="84" y="144">Oujda</text><text x="246" y="68" text-anchor="middle">Toulouse</text></svg>
+            <h2 data-i18n="nav.education">Education</h2>
+            <p data-i18n="home.path">ENSEEIHT since 2026, after two years of CPGE and a baccalauréat in mathematics.</p>
+          </a>
+          <a class="tile" href="#skills">
+            <span class="belts" aria-hidden="true"><span class="belt"><b>Python</b><b>C</b><b>C++</b><b>Java</b><b>Ada</b><b>Python</b><b>C</b><b>C++</b><b>Java</b><b>Ada</b></span><span class="belt"><b>SQL</b><b>MATLAB</b><b>NumPy</b><b>Git</b><b>Linux</b><b>SQL</b><b>MATLAB</b><b>NumPy</b><b>Git</b><b>Linux</b></span></span>
+            <h2 data-i18n="nav.skills">Skills</h2>
+            <p data-i18n="home.skills">Programming, scientific computing and everyday tools.</p>
+          </a>
+          <a class="tile tile-photo" href="#about">
+            <h2 data-i18n="nav.about">About</h2>
+            <p data-i18n="home.about">From Oujda to Toulouse: four languages, volleyball and what I’m curious about.</p>
+          </a>
+        </div>
+        <a class="cta" href="#contact">
+          <h2 data-i18n="contact.title">Write to me</h2>
+          <p data-i18n="home.contact">I’m looking for an internship and a chance to study abroad.</p>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
+      </nav>
+      <p class="wrap field-note" data-i18n="home.field">The background comes from my TIPE project: optical fibres, with your pointer as the magnet.</p>
     </section>
 
-    <!-- ============ INTERESTS ============ -->
-    <section class="section wrap interests" aria-labelledby="interests-title">
-      <h2 id="interests-title" data-i18n="interests.title">What I’m curious about</h2>
+    <!-- ============ PROJECTS ============ -->
+    <section class="page wrap" id="projects" data-title="nav.projects" aria-labelledby="projects-title">
+      <header class="page-head">
+        <h2 id="projects-title" tabindex="-1" data-i18n="nav.projects">Projects</h2>
+        <p data-i18n="projects.desc">Pick a project, try its demo, then read the full write-up.</p>
+      </header>
+      <div class="tabs" role="tablist" aria-labelledby="projects-title"></div>
+      <div id="project-list">
+        <!-- Rendered from assets/js/projects.js; demos live in assets/js/demos.js -->
+        <noscript><p>Projects are listed in the <a href="assets/docs/CV_Ayoub_Lemcirdi_EN.pdf">CV (PDF)</a>.</p></noscript>
+      </div>
+      <a class="next-page" href="#about"><span data-i18n="next">Next page</span><strong data-i18n="nav.about">About</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="page wrap" id="about" data-title="nav.about" aria-labelledby="about-title">
+      <header class="page-head">
+        <h2 id="about-title" tabindex="-1" data-i18n="nav.about">About</h2>
+        <p data-i18n="about.title">From Oujda to Toulouse</p>
+      </header>
+      <div class="block about-grid">
+        <picture class="about-photo">
+          <source type="image/webp" srcset="assets/img/portrait.webp">
+          <img src="assets/img/portrait.jpg" width="680" height="850" alt="Ayoub Lemcirdi" loading="lazy">
+        </picture>
+        <div class="about-story">
+          <p data-i18n="about.p1">I did two years of MPSI/MP preparatory classes in Morocco: a lot of maths, a lot of physics. In 2026 I joined ENSEEIHT (Toulouse INP), in the Digital Sciences department, where I study computer science, telecommunications and signal processing.</p>
+          <p data-i18n="about.p2">I’d like to specialise in big data and artificial intelligence, perhaps where they meet finance. I also bring some work experience, and the team spirit I got from sport.</p>
+          <p data-i18n="about.p3">Moving from Morocco to France taught me to manage on my own and to adapt.</p>
+        <div class="languages">
+          <h3 data-i18n="about.langTitle">I can say it in four languages</h3>
+          <p class="say" id="say" aria-live="polite"></p>
+          <div class="say-buttons" role="group" aria-label="Languages" data-i18n-aria="about.langLabel">
+            <button type="button" data-say="ar" aria-pressed="false"><span data-i18n="about.l1">Arabic</span> <small data-i18n="about.l1v">Native</small></button>
+            <button type="button" data-say="fr" aria-pressed="false"><span data-i18n="about.l2">French</span> <small>C2</small></button>
+            <button type="button" data-say="en" aria-pressed="false"><span data-i18n="about.l3">English</span> <small>C1</small></button>
+            <button type="button" data-say="de" aria-pressed="false"><span data-i18n="about.l4">German</span> <small>B2</small></button>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="block split">
+        <h3 data-i18n="interests.title">What I’m curious about</h3>
       <div class="interest-list">
         <details name="interest" open>
           <summary data-i18n="interests.i1t">Software and algorithms</summary>
@@ -109,49 +171,51 @@
           <p data-i18n="interests.i4d">Using maths and MATLAB simulation to understand a system, from an electrical circuit to a magneto-optical sensor.</p>
         </details>
       </div>
-    </section>
-
-    <!-- ============ PROJECTS ============ -->
-    <section class="section projects" id="projects" aria-labelledby="projects-title">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 id="projects-title" data-i18n="projects.title">Projects you can try</h2>
-          <p data-i18n="projects.desc">Three academic projects. Each comes with a small demo to play with, and a full write-up.</p>
-        </header>
-        <div class="filters" role="group" aria-label="Filter projects by category" data-i18n-aria="projects.filterLabel"></div>
-        <div id="project-list">
-          <!-- Rendered from assets/js/projects.js; demos live in assets/js/demos.js -->
-          <noscript><p>Projects are listed in the <a href="assets/docs/CV_Ayoub_Lemcirdi_EN.pdf">CV (PDF)</a>.</p></noscript>
-        </div>
       </div>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="section about" id="about" aria-labelledby="about-title">
-      <div class="wrap about-grid">
-        <div class="about-story">
-          <h2 id="about-title" data-i18n="about.title">From Oujda to Toulouse</h2>
-          <p data-i18n="about.p1">I did two years of MPSI/MP preparatory classes in Morocco: a lot of maths, a lot of physics. In 2026 I joined ENSEEIHT (Toulouse INP), in the Digital Sciences department, where I study computer science, telecommunications and signal processing.</p>
-          <p data-i18n="about.p2">I’d like to specialise in big data and artificial intelligence, perhaps where they meet finance. I also bring some work experience, and the team spirit I got from sport.</p>
-          <p data-i18n="about.p3">Moving from Morocco to France taught me to manage on my own and to adapt.</p>
+      <div class="block beyond">
+        <div class="beyond-copy">
+        <h3 data-i18n="about.beyondTitle">Outside class</h3>
+        <p data-i18n="about.beyondDesc">Sport takes up a lot of my life. I was a competitive volleyball setter in Oujda, and I also do strength training, running, football, table tennis, padel and hiking.</p>
+        <p data-i18n="about.beyondDesc2">The rest of the time: photography, learning the piano and car mechanics.</p>
         </div>
-        <div class="languages">
-          <h3 data-i18n="about.langTitle">I can say it in four languages</h3>
-          <p class="say" id="say" aria-live="polite"></p>
-          <div class="say-buttons" role="group" aria-label="Languages" data-i18n-aria="about.langLabel">
-            <button type="button" data-say="ar" aria-pressed="false"><span data-i18n="about.l1">Arabic</span> <small data-i18n="about.l1v">Native</small></button>
-            <button type="button" data-say="fr" aria-pressed="false"><span data-i18n="about.l2">French</span> <small>C2</small></button>
-            <button type="button" data-say="en" aria-pressed="false"><span data-i18n="about.l3">English</span> <small>C1</small></button>
-            <button type="button" data-say="de" aria-pressed="false"><span data-i18n="about.l4">German</span> <small>B2</small></button>
-          </div>
-        </div>
+      <div class="court" id="court">
+        <p class="court-text"><span data-i18n="ball.hint">A setter’s job: keep the ball up. Tap it.</span> <output id="ball-score"></output></p>
+        <button type="button" class="ball" id="ball" aria-label="Hit the ball" data-i18n-aria="ball.label">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#f4f1ef"/><g fill="none" stroke="#2a050d" stroke-width="3" stroke-linecap="round"><g transform="rotate(0 50 50)"><path d="M50 50C46 33 53 14 70 7"/><path d="M34.5 53C27 34 32 14 45 3.5"/><path d="M19 57C10 40 13 24 21 13"/></g><g transform="rotate(120 50 50)"><path d="M50 50C46 33 53 14 70 7"/><path d="M34.5 53C27 34 32 14 45 3.5"/><path d="M19 57C10 40 13 24 21 13"/></g><g transform="rotate(240 50 50)"><path d="M50 50C46 33 53 14 70 7"/><path d="M34.5 53C27 34 32 14 45 3.5"/><path d="M19 57C10 40 13 24 21 13"/></g></g></svg>
+        </button>
       </div>
+      </div>
+      <div class="block">
+      <div class="civic">
+        <h3 data-i18n="about.engTitle">Workshops I’ve taken part in</h3>
+        <ul>
+          <li><strong>La Fresque du Climat</strong> <span data-i18n="about.g1">A collaborative workshop on the causes and effects of climate change.</span></li>
+          <li><strong>NutriVie, Futurs Proches</strong> <span data-i18n="about.g2">A morning exploring nutrition and everyday habits.</span></li>
+          <li><strong>Le Procès de King Kong</strong> <span data-i18n="about.g3">An activity built around debate and critical thinking.</span></li>
+        </ul>
+      </div>
+      </div>
+      <div class="block split" id="pitch">
+        <h3 data-i18n="pitch.title">Meet me on video</h3>
+      <div class="video" id="video">
+        <button class="video-facade" type="button" id="video-play">
+          <span class="video-play" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
+          <span class="video-label" data-i18n="pitch.play">I introduce myself on video</span>
+          <span class="video-note" data-i18n="pitch.note">Loads from YouTube when you click</span>
+        </button>
+        <p class="video-empty" id="video-empty" hidden data-i18n="pitch.empty">My video introduction is coming soon.</p>
+      </div>
+      </div>
+      <a class="next-page" href="#education"><span data-i18n="next">Next page</span><strong data-i18n="nav.education">Education</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </section>
 
     <!-- ============ EDUCATION & EXPERIENCE ============ -->
-    <section class="section wrap path" id="education" aria-labelledby="education-title">
-      <h2 id="education-title" data-i18n="edu.title">Education and experience</h2>
-      <ol class="timeline" id="timeline">
+    <section class="page wrap" id="education" data-title="nav.education" aria-labelledby="education-title">
+      <header class="page-head">
+        <h2 id="education-title" tabindex="-1" data-i18n="nav.education">Education</h2>
+        <p data-i18n="edu.title">My studies and my work experience, most recent first.</p>
+      </header>
+      <div class="timeline-panel"><ol class="timeline" id="timeline">
         <li>
           <p class="tl-date" data-i18n="edu.d1">Since 2026</p>
           <div>
@@ -183,16 +247,17 @@
             <p class="tl-sub" data-i18n="edu.s3">Mathematical Sciences A, Lycée Omar Ibn Abdelaziz, Oujda, Morocco</p>
           </div>
         </li>
-      </ol>
+      </ol></div>
+      <a class="next-page" href="#skills"><span data-i18n="next">Next page</span><strong data-i18n="nav.skills">Skills</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </section>
 
     <!-- ============ SKILLS ============ -->
-    <section class="section skills" id="skills" aria-labelledby="skills-title">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 id="skills-title" data-i18n="skills.title">Skills</h2>
-          <p data-i18n="skills.desc">Languages and tools I use or am learning. Underlined ones take you to a project where I used them.</p>
-        </header>
+    <section class="page wrap" id="skills" data-title="nav.skills" aria-labelledby="skills-title">
+      <header class="page-head">
+        <h2 id="skills-title" tabindex="-1" data-i18n="nav.skills">Skills</h2>
+        <p data-i18n="skills.desc">Languages and tools I use or am learning. The red ones take you to a project where I used them.</p>
+      </header>
+      <div class="skill-panel">
         <dl class="skill-rows">
           <div><dt data-i18n="skills.g1">Programming</dt><dd><ul><li>Python</li><li>C</li><li>C++</li><li>Java</li><li><a href="#row-ada">Ada</a></li><li>SQL</li></ul></dd></div>
           <div><dt data-i18n="skills.g2">Scientific computing</dt><dd><ul><li><a href="#row-tipe">MATLAB</a></li><li>NumPy</li></ul></dd></div>
@@ -208,56 +273,17 @@
           <div><dt data-i18n="courses.c4t">Mathematics and physics</dt><dd data-i18n="courses.c4d">Linear algebra, differential equations and the scientific foundations of CPGE.</dd></div>
         </dl>
       </div>
-    </section>
-
-    <!-- ============ OUTSIDE CLASS ============ -->
-    <section class="section wrap beyond" aria-labelledby="beyond-title">
-      <div class="beyond-copy">
-        <h2 id="beyond-title" data-i18n="about.beyondTitle">Outside class</h2>
-        <p data-i18n="about.beyondDesc">Sport takes up a lot of my life. I was a competitive volleyball setter in Oujda, and I also do strength training, running, football, table tennis, padel and hiking.</p>
-        <p data-i18n="about.beyondDesc2">The rest of the time: photography, learning the piano and car mechanics.</p>
-      </div>
-      <div class="court" id="court">
-        <p class="court-text"><span data-i18n="ball.hint">A setter’s job: keep the ball up. Tap it.</span> <output id="ball-score"></output></p>
-        <button type="button" class="ball" id="ball" aria-label="Hit the ball" data-i18n-aria="ball.label">
-          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/><g fill="none" stroke="#1f3fe6" stroke-width="3" stroke-linecap="round"><g transform="rotate(0 50 50)"><path d="M50 50C46 33 53 14 70 7"/><path d="M34.5 53C27 34 32 14 45 3.5"/><path d="M19 57C10 40 13 24 21 13"/></g><g transform="rotate(120 50 50)"><path d="M50 50C46 33 53 14 70 7"/><path d="M34.5 53C27 34 32 14 45 3.5"/><path d="M19 57C10 40 13 24 21 13"/></g><g transform="rotate(240 50 50)"><path d="M50 50C46 33 53 14 70 7"/><path d="M34.5 53C27 34 32 14 45 3.5"/><path d="M19 57C10 40 13 24 21 13"/></g></g></svg>
-        </button>
-      </div>
-      <div class="civic">
-        <h3 data-i18n="about.engTitle">Workshops I’ve taken part in</h3>
-        <ul>
-          <li><strong>La Fresque du Climat</strong> <span data-i18n="about.g1">A collaborative workshop on the causes and effects of climate change.</span></li>
-          <li><strong>NutriVie, Futurs Proches</strong> <span data-i18n="about.g2">A morning exploring nutrition and everyday habits.</span></li>
-          <li><strong>Le Procès de King Kong</strong> <span data-i18n="about.g3">An activity built around debate and critical thinking.</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ NEXT + VIDEO ============ -->
-    <section class="section wrap next" id="pitch" aria-labelledby="pitch-title">
-      <div>
-        <h2 id="pitch-title" data-i18n="about.mobTitle">What I’m looking for next</h2>
-        <p data-i18n="about.mob0">An internship, and a chance to study abroad.</p>
-        <p data-i18n="about.mob1">I’m hoping for an exchange semester or a year in Europe, North America or elsewhere, around big data, machine learning or signal processing.</p>
-        <p data-i18n="about.mob2">I’m also looking into a dual degree or complementary programme combining AI, data science and finance (quantitative finance, risk analytics, fintech). It’s an idea I’m exploring, not a programme I’m enrolled in.</p>
-      </div>
-      <div class="video" id="video">
-        <button class="video-facade" type="button" id="video-play">
-          <span class="video-play" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
-          <span class="video-label" data-i18n="pitch.play">I introduce myself on video</span>
-          <span class="video-note" data-i18n="pitch.note">Loads from YouTube when you click</span>
-        </button>
-        <p class="video-empty" id="video-empty" hidden data-i18n="pitch.empty">My video introduction is coming soon.</p>
-      </div>
+      <a class="next-page" href="#contact"><span data-i18n="next">Next page</span><strong data-i18n="nav.contact">Contact</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </section>
 
     <!-- ============ CONTACT ============ -->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <canvas class="string string-top" data-string="top" aria-hidden="true"></canvas>
-      <div class="wrap contact-grid">
+    <section class="page wrap" id="contact" data-title="nav.contact" aria-labelledby="contact-title">
+      <header class="page-head">
+        <h2 id="contact-title" tabindex="-1" data-i18n="contact.title">Write to me</h2>
+        <p data-i18n="contact.desc">About an internship, a project, an opportunity, or just to say hello.</p>
+      </header>
+      <div class="block contact-grid">
         <div>
-          <h2 id="contact-title" data-i18n="contact.title">Write to me</h2>
-          <p class="contact-lead" data-i18n="contact.desc">About an internship, a project, an opportunity, or just to say hello.</p>
           <p class="contact-mail"><a href="mailto:ayoublemcirdi1@gmail.com">ayoublemcirdi1@gmail.com</a> <button type="button" class="copy" id="copy-mail" data-i18n="contact.copy">Copy</button></p>
           <ul class="contact-links">
             <li><a href="https://www.linkedin.com/in/ayoub-lemcirdi-72769b342/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
@@ -268,7 +294,6 @@
             <li><a href="assets/docs/CV_Ayoub_Lemcirdi_EN.pdf" target="_blank" rel="noopener" data-i18n="contact.cvEn">English CV (PDF)</a></li>
           </ul>
         </div>
-
         <form class="contact-form" id="contact-form" novalidate>
           <div class="field">
             <label for="cf-name" data-i18n="contact.name">Your name</label>
@@ -287,18 +312,27 @@
             <textarea id="cf-message" name="message" rows="5" required></textarea>
           </div>
           <div class="field-wide form-end">
-            <button class="btn btn-white" type="submit" data-i18n="contact.send">Prepare the email</button>
+            <button class="btn btn-accent" type="submit" data-i18n="contact.send">Prepare the email</button>
             <p class="form-hint" data-i18n="contact.hint">Your email app opens with the message ready to send.</p>
           </div>
           <p class="form-status field-wide" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
-      <footer class="wrap site-footer">
-        <p>© 2026 Ayoub Lemcirdi</p>
-        <a href="#top" data-i18n="footer.top">Back to top</a>
-      </footer>
+      <div class="block looking">
+        <h3 data-i18n="about.mobTitle">What I’m looking for next</h3>
+        <p data-i18n="about.mob0">An internship, and a chance to study abroad.</p>
+        <p data-i18n="about.mob1">I’m hoping for an exchange semester or a year in Europe, North America or elsewhere, around big data, machine learning or signal processing.</p>
+        <p data-i18n="about.mob2">I’m also looking into a dual degree or complementary programme combining AI, data science and finance (quantitative finance, risk analytics, fintech). It’s an idea I’m exploring, not a programme I’m enrolled in.</p>
+      </div>
     </section>
   </main>
+
+  <footer class="wrap site-footer">
+    <p>© 2026 Ayoub Lemcirdi</p>
+    <a href="#top" data-i18n="footer.top">Back to home</a>
+  </footer>
+
+  <div class="curtain" id="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span><b></b></span></div>
 
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="pd-title">
     <div class="pd-inner" id="pd-content"></div>
@@ -316,7 +350,8 @@
   <script src="video-config.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/projects.js"></script>
-  <script src="assets/js/string.js"></script>
+  <script src="assets/js/field.js"></script>
+  <script src="assets/js/art.js"></script>
   <script src="assets/js/demos.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
