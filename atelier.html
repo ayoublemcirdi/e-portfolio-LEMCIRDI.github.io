@@ -4,23 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Atelier — notes privées | Ayoub Lemcirdi</title>
+  <title>Atelier, notes privées | Ayoub Lemcirdi</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/main.css">
   <style>
-    body { background: var(--grey-50); }
-    .atelier { padding: var(--s-8) 0; max-width: 760px; }
-    .atelier h1 { font-size: var(--fs-2xl); letter-spacing: -.035em; margin: var(--s-2) 0; }
-    .atelier .intro { color: var(--grey-600); margin-bottom: var(--s-4); }
-    .atelier label { display: block; font-weight: 600; margin: var(--s-3) 0 .5rem; }
-    .atelier textarea { width: 100%; min-height: 110px; padding: .8rem; border-radius: var(--radius-sm); border: 1px solid var(--grey-300); background: #fff; resize: vertical; }
-    .atelier textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47,107,255,.2); }
-    .atelier .actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: var(--s-4); }
-    .back { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--accent-ink); }
+    body { background: var(--mist); }
+    .atelier { padding: var(--s8) 0; max-width: 760px; }
+    .atelier h1 { font-size: var(--title); letter-spacing: -.035em; margin: var(--s2) 0; }
+    .atelier .intro { color: var(--grey); margin-bottom: var(--s4); }
+    .atelier label { display: block; font-weight: 600; margin: var(--s3) 0 .5rem; }
+    .atelier textarea { width: 100%; min-height: 110px; padding: .8rem; border-radius: var(--radius); border: 1px solid var(--line); background: #fff; resize: vertical; }
+    .atelier textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(31,63,230,.2); }
+    .atelier .actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: var(--s4); }
+    .back { color: var(--blue-dark); }
   </style>
 </head>
 <body>
-  <main class="container atelier">
+  <main class="wrap atelier">
     <a class="back" href="index.html" data-t="back">← Retour au portfolio</a>
     <h1 data-t="title">Compléter mon parcours.</h1>
     <p class="intro" data-t="desc">Notez des informations pour enrichir le portfolio. Le formulaire est local à votre navigateur ; rien n’est publié automatiquement.</p>
@@ -30,7 +30,7 @@
       <label for="n2" data-t="l2">Réalisations et responsabilités</label><textarea id="n2"></textarea>
       <label for="n3" data-t="l3">Ce que je veux modifier</label><textarea id="n3"></textarea>
       <div class="actions">
-        <button class="btn btn-primary" type="button" id="export" data-t="export">Télécharger mes notes (.txt)</button>
+        <button class="btn btn-blue" type="button" id="export" data-t="export">Télécharger mes notes (.txt)</button>
       </div>
       <p class="intro" style="margin-top:1rem" data-t="note">Les notes sont aussi conservées dans ce navigateur jusqu’à ce que vous les effaciez.</p>
     </form>

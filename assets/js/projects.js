@@ -7,11 +7,13 @@
  *             "eng" (Engineering Projects).
  * Text fields, tags and tech items take { en, fr } (or a plain string). A value of null renders as a clearly
  * marked "[To complete]" placeholder in the detail view.
+ * demo: name of an interactive demo in assets/js/demos.js, or leave it out.
  * github: repository URL, or null while not published.
  */
 window.PROJECTS = [
   {
     id: 'tipe',
+    demo: 'faraday',
     year: '2026',
     categories: ['eng', 'math'],
     tags: ['MATLAB', { en: 'Optics', fr: 'Optique' }, { en: 'Faraday effect', fr: 'Effet Faraday' }, { en: 'Modelling', fr: 'Modélisation' }],
@@ -52,7 +54,7 @@ window.PROJECTS = [
       en: 'Under the model assumptions, the report estimates about 150 cm of bare silica fibre versus 2.8 cm of functionalised fibre to produce a 45° rotation: an approximately 53× reduction in required length. These are simulated values, not experimental prototype measurements.',
       fr: 'Dans les hypothèses du modèle, le rapport estime qu’une rotation de 45° requiert environ 150 cm de fibre de silice nue, contre 2,8 cm de fibre fonctionnalisée, soit un gain d’environ 53 fois. Il s’agit de résultats de simulation, et non de mesures d’un prototype physique.'
     },
-    stat: { value: '≈53×', label: { en: 'shorter fibre for a 45° rotation (simulated)', fr: 'de longueur de fibre en moins pour 45° (simulé)' } },
+    stat: { value: '≈53×', label: { en: 'shorter fibre for a 45° rotation (simulated)', fr: 'plus courte : la fibre nécessaire pour une rotation de 45° (simulé)' } },
     figure: {
       src: 'assets/img/tipe-results.webp',
       fallback: 'assets/img/tipe-results.png',
@@ -66,7 +68,49 @@ window.PROJECTS = [
     github: null
   },
   {
+    id: 'ada',
+    demo: 'stack',
+    year: '2026',
+    categories: ['prog'],
+    tags: ['Ada', { en: 'Algorithms', fr: 'Algorithmique' }, { en: 'Stacks', fr: 'Piles' }, { en: 'Testing', fr: 'Tests' }],
+    title: {
+      en: 'Stack-based syntax checker',
+      fr: 'Vérificateur syntaxique à piles'
+    },
+    label: { en: 'ENSEEIHT · Ada', fr: 'ENSEEIHT · Ada' },
+    summary: {
+      en: 'A generic-stack algorithm that checks nested delimiters and reports syntax errors, with assertions and test cases.',
+      fr: 'Algorithme utilisant une pile générique pour vérifier l’imbrication de délimiteurs et détecter les erreurs, avec assertions et tests.'
+    },
+    context: {
+      en: 'Academic programming project at ENSEEIHT, 2026.',
+      fr: 'Projet académique de programmation à l’ENSEEIHT, 2026.'
+    },
+    goals: {
+      en: 'Detect unbalanced parentheses or brackets in an input sequence and locate the error.',
+      fr: 'Détecter les parenthèses et crochets mal appariés dans une chaîne et retrouver la position de l’erreur.'
+    },
+    approach: {
+      en: [
+        ['Algorithm', 'Use a generic stack and push/pop operations while scanning each character.'],
+        ['Testing', 'Use assertions, postconditions and test inputs to validate both correct and incorrect sequences.']
+      ],
+      fr: [
+        ['Algorithme', 'Utiliser une pile générique et les opérations empiler/dépiler lors de la lecture.'],
+        ['Tests', 'Employer assertions, postconditions et jeux d’essais valides ou incorrects.']
+      ]
+    },
+    tech: ['Ada', { en: 'Generic packages', fr: 'Paquetages génériques' }, { en: 'Stacks', fr: 'Piles' }, { en: 'Assertions & postconditions', fr: 'Assertions & postconditions' }],
+    challenges: null,
+    results: {
+      en: 'What I learned: modularity, generic packages, algorithmic rigour and debugging.',
+      fr: 'Apports : modularité, paquetages génériques, rigueur algorithmique et débogage.'
+    },
+    github: null
+  },
+  {
     id: 'matlab',
+    demo: 'matrix',
     year: '2026',
     categories: ['math', 'eng'],
     tags: ['MATLAB', { en: 'Modelling', fr: 'Modélisation' }, { en: 'Automatic control', fr: 'Automatique' }],
@@ -107,46 +151,6 @@ window.PROJECTS = [
     resultsHint: {
       en: 'The exact circuit models and simulation screenshots will be added as each lab is documented.',
       fr: 'Les schémas précis et captures de simulation seront ajoutés lorsque chaque TP sera documenté.'
-    },
-    github: null
-  },
-  {
-    id: 'ada',
-    year: '2026',
-    categories: ['prog'],
-    tags: ['Ada', { en: 'Algorithms', fr: 'Algorithmique' }, { en: 'Stacks', fr: 'Piles' }, { en: 'Testing', fr: 'Tests' }],
-    title: {
-      en: 'Stack-based syntax checker',
-      fr: 'Vérificateur syntaxique à piles'
-    },
-    label: { en: 'ENSEEIHT · Ada', fr: 'ENSEEIHT · Ada' },
-    summary: {
-      en: 'A generic-stack algorithm that checks nested delimiters and reports syntax errors, with assertions and test cases.',
-      fr: 'Algorithme utilisant une pile générique pour vérifier l’imbrication de délimiteurs et détecter les erreurs, avec assertions et tests.'
-    },
-    context: {
-      en: 'Academic programming project at ENSEEIHT, 2026.',
-      fr: 'Projet académique de programmation à l’ENSEEIHT, 2026.'
-    },
-    goals: {
-      en: 'Detect unbalanced parentheses or brackets in an input sequence and locate the error.',
-      fr: 'Détecter les parenthèses et crochets mal appariés dans une chaîne et retrouver la position de l’erreur.'
-    },
-    approach: {
-      en: [
-        ['Algorithm', 'Use a generic stack and push/pop operations while scanning each character.'],
-        ['Testing', 'Use assertions, postconditions and test inputs to validate both correct and incorrect sequences.']
-      ],
-      fr: [
-        ['Algorithme', 'Utiliser une pile générique et les opérations empiler/dépiler lors de la lecture.'],
-        ['Tests', 'Employer assertions, postconditions et jeux d’essais valides ou incorrects.']
-      ]
-    },
-    tech: ['Ada', { en: 'Generic packages', fr: 'Paquetages génériques' }, { en: 'Stacks', fr: 'Piles' }, { en: 'Assertions & postconditions', fr: 'Assertions & postconditions' }],
-    challenges: null,
-    results: {
-      en: 'What I learned: modularity, generic packages, algorithmic rigour and debugging.',
-      fr: 'Apports : modularité, paquetages génériques, rigueur algorithmique et débogage.'
     },
     github: null
   }
