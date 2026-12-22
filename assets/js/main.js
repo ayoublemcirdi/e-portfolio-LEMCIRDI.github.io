@@ -476,7 +476,7 @@
     function hit(e) {
       // Hitting the ball off-centre sends it to the other side.
       var box = ball.getBoundingClientRect();
-      var off = e.type === 'pointerdown' ? (e.clientX - box.left) / box.width - 0.5 : Math.random() - 0.5;
+      var off = e.type === 'pointerdown' ? Math.max(-0.5, Math.min(0.5, (e.clientX - box.left) / box.width - 0.5)) : Math.random() - 0.5;
       vx = vx * 0.3 - off * 420;
       vy = -Math.min(640, Math.sqrt(2 * GRAVITY * Math.max(90, bounds().h * 0.72)));
       score.passes += 1;
@@ -485,7 +485,12 @@
       if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
     }
 
-    ball.addEventListener('pointerdown', function (e) { e.preventDefault(); hit(e); });
+    // A moving ball is hard to tap, so near misses count.
+    court.addEventListener('pointerdown', function (e) {
+      var box = ball.getBoundingClientRect();
+      var distance = Math.hypot(e.clientX - box.left - box.width / 2, e.clientY - box.top - box.height / 2);
+      if (distance < box.width * 0.85) { e.preventDefault(); hit(e); }
+    });
     ball.addEventListener('keydown', function (e) {
       if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); hit(e); }
     });
