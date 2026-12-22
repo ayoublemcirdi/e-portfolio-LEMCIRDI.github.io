@@ -38,46 +38,38 @@
     return p.y * 1.2 + p.x * .22 * sin(seed * 1.3 + .6) + a * .40 + b * .11 - pull * .34;
   }
 
-  float strands(float f, float x, float count, float t, float shift) {
+  /* x: the thread itself, y: the pulse of light running along it. */
+  vec2 strands(float f, float x, float count, float t, float shift) {
     float l = f * count + shift;
     float w = max(fwidth(l), .001);
     float id = floor(l);
     float r = hash(vec2(id, 7.3 + shift));
     float d = abs(fract(l) - .5);
     float line = 1. - smoothstep(w * .35, w * 1.35 + .015, d);
-    float halo = exp(-d * 9.) * .22;
-    float pulse = pow(.5 + .5 * sin(x * (1.6 + r * 1.8) - t * (.5 + r * .9) + r * 60.), 14.);
+    float halo = exp(-d * 9.) * .12;
+    float pulse = pow(.5 + .5 * sin(x * (1.6 + r * 1.8) - t * (.5 + r * .9) + r * 60.), 40.);
     float fade = 1. - smoothstep(.22, .6, w);
-    return (line + halo) * (.10 + r * .28 + pulse * (1.5 + rush * 3.)) * fade;
+    return (line + halo) * vec2(.12 + r * .3, pulse * (1. + rush)) * fade;
   }
 
   void main() {
     vec2 p = (gl_FragCoord.xy - .5 * size) / size.y;
     float t = time;
     float f = flow(p, t);
-    float far = flow(p * .8 + vec2(3.7, .6), t * .6);
 
-    /* Broad folds of light, like silk, under the fibres. */
-    float fold = pow(.5 + .5 * sin(f * 6.2 + t * .1), 2.6);
-    float deep = pow(.5 + .5 * sin(far * 4.4 - t * .07 + 1.), 2.2);
     float band = exp(-pow(f * 1.25 + .05, 2.) * 2.4);
 
-    vec3 wine = vec3(.17, .008, .035), crimson = vec3(.80, .035, .11), hot = vec3(1., .50, .44);
-    vec3 c = vec3(.022, .010, .016);
-    c += wine * deep * .6;
-    c += mix(wine, crimson, fold * .75) * fold * band * .40;
+    /* Almost everything is black: graphite threads, with red only where light travels. */
+    vec3 graphite = vec3(.30, .29, .30), red = vec3(.86, .05, .09);
+    vec3 c = vec3(.012);
+    vec2 near = strands(f, p.x, 30., t, 0.) * (.2 + band * .8);
+    c += graphite * near.x * .42 + red * near.y * .55;
 
-    float near = strands(f, p.x, 36., t, 0.) * (.25 + band);
-    float back = strands(far, p.x + 2., 30., t * .7, 11.) * .22;
-    c += crimson * back * (1. - calm * .5);
-    c += mix(crimson, hot, clamp(near * .7, 0., 1.)) * near * .85;
+    /* A low red glow behind the portrait on the home page. */
+    c += red * exp(-dot(p - vec2(0., .06), p - vec2(0., .06)) * 7.) * .07 * (1. - calm);
 
-    /* Glow behind the portrait on the home page. */
-    c += crimson * exp(-dot(p - vec2(0., .10), p - vec2(0., .10)) * 6.) * .32 * (1. - calm);
-    c += crimson * rush * .10;
-
-    c *= mix(mix(.62, 1., smoothstep(.5, 1.3, size.x / size.y)), .30, calm);
-    c *= 1. - .55 * smoothstep(.35, 1.15, length(p * vec2(.75, 1.05)));
+    c *= mix(mix(.6, 1., smoothstep(.5, 1.3, size.x / size.y)), .3, calm);
+    c *= 1. - .6 * smoothstep(.35, 1.15, length(p * vec2(.75, 1.05)));
     c = c / (1. + c * .35);
     c = pow(c, vec3(.88)) + (hash(gl_FragCoord.xy + fract(t)) - .5) / 90.;
     color = vec4(c, 1.);
@@ -107,7 +99,7 @@
   ['size', 'time', 'seed', 'calm', 'rush', 'magnet', 'pointer'].forEach(function (n) { at[n] = gl.getUniformLocation(program, n); });
 
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var scale = Math.min(window.devicePixelRatio || 1, 1.5);
+  var scale = Math.min(window.devicePixelRatio || 1, 1.25);
   var clock = 20, last = 0, frame = 0, slow = 0, lost = false;
   var now = { seed: 0, calm: 0, rush: 0, magnet: 0, x: 0.4, y: 0 };
   var goal = { seed: 0, calm: 0, magnet: 0, x: 0.4, y: 0 };
@@ -143,7 +135,7 @@
     now.x += (goal.x - now.x) * ease(7);
     now.y += (goal.y - now.y) * ease(7);
     now.rush *= Math.exp(-dt * 1.7);
-    clock += dt * (1 + now.rush * 5);
+    clock += dt * (1 + now.rush * 2);
     draw();
     start();
   }
@@ -163,9 +155,15 @@
   canvas.addEventListener('webglcontextlost', function () { lost = true; canvas.hidden = true; });
   new ResizeObserver(function () { resize(); draw(); }).observe(canvas);
 
+  // Bright behind the home portrait only: it fades as soon as there is text to read.
+  var page = 0;
+  function settle() { goal.calm = page ? 1 : Math.min(1, window.scrollY / (window.innerHeight * 0.6)); }
+  window.addEventListener('scroll', settle, { passive: true });
+
   window.FIELD.go = function (index, first) {
+    page = index;
     goal.seed = index * 0.9;
-    goal.calm = index ? 1 : 0;
+    settle();
     if (first || still) jump(); else now.rush = 1;
   };
   resize();

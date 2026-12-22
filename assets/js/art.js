@@ -6,7 +6,7 @@ window.ART = (function () {
   'use strict';
   var range = function (n) { return Array.from({ length: n }, function (_, i) { return i; }); };
   var svg = function (name, body) {
-    return '<svg class="art art-' + name + '" viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + body + '</svg>';
+    return '<svg class="art art-' + name + '" viewBox="0 0 320 170" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + body + '</svg>';
   };
 
   // The polarisation turns a little more at each step along the fibre.

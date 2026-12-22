@@ -6,7 +6,7 @@
   <title>Ayoub Lemcirdi, Engineering Student | Computer Science · ENSEEIHT</title>
   <meta name="description" content="Portfolio of Ayoub Lemcirdi, Digital Sciences engineering student at ENSEEIHT (Toulouse INP). Projects in Ada, MATLAB and scientific computing, skills, education and contact. Available in French and English.">
   <meta name="author" content="Ayoub Lemcirdi">
-  <meta name="theme-color" content="#070305">
+  <meta name="theme-color" content="#080808">
   <link rel="canonical" href="https://ayoublemcirdi.github.io/e-portfolio-LEMCIRDI.github.io/">
 
   <meta property="og:type" content="profile">
@@ -20,6 +20,7 @@
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/main.css">
 
   <script type="application/ld+json">
@@ -66,37 +67,45 @@
 
     <!-- ============ HOME ============ -->
     <section class="page is-active" id="top" data-title="nav.home" aria-labelledby="hero-title">
-      <div class="stage" id="stage">
-        <h1 id="hero-title" class="stage-name" tabindex="-1"><span class="sr-only">Ayoub Lemcirdi</span><span class="stage-first" aria-hidden="true"><i style="--n:0">A</i><i style="--n:1">y</i><i style="--n:2">o</i><i style="--n:3">u</i><i style="--n:4">b</i></span><span class="stage-last" aria-hidden="true"><i style="--n:3">L</i><i style="--n:4">e</i><i style="--n:5">m</i><i style="--n:6">c</i><i style="--n:7">i</i><i style="--n:8">r</i><i style="--n:9">d</i><i style="--n:10">i</i></span></h1>
-        <picture class="stage-photo">
+      <div class="hero" id="stage">
+        <p class="hero-word" aria-hidden="true"><i style="--n:0">A</i><i style="--n:1">y</i><i style="--n:2">o</i><i style="--n:3">u</i><i style="--n:4">b</i></p>
+        <picture class="hero-photo">
           <source type="image/webp" srcset="assets/img/portrait-cutout.webp">
           <img src="assets/img/portrait-cutout.png" width="810" height="840" alt="" fetchpriority="high">
         </picture>
-      </div>
-      <div class="wrap intro">
-        <p class="hero-role" data-i18n="hero.role">Engineering Student | Computer Science</p>
-        <p class="hero-intro" data-i18n="hero.intro">I’m in my first year of Digital Sciences at ENSEEIHT, in Toulouse, after two years of preparatory classes in Morocco. I like programming, modelling and working out what a signal is saying. Data and AI are where I want to go next.</p>
-        <div class="hero-actions">
-          <a class="btn btn-accent" href="#projects" data-i18n="hero.ctaProjects">See my projects</a>
-          <a class="btn btn-line" href="assets/docs/CV_Ayoub_Lemcirdi_EN.pdf" data-cv target="_blank" rel="noopener" data-i18n="hero.ctaCv">Résumé (PDF)</a>
-          <a class="btn btn-line" href="https://www.linkedin.com/in/ayoub-lemcirdi-72769b342/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title" tabindex="-1"><span class="sr-only">Ayoub Lemcirdi</span><span aria-hidden="true">Lemcirdi</span></h1>
+            <p class="hero-role" data-i18n="hero.role">Engineering Student | Computer Science</p>
+            <p class="hero-intro" data-i18n="hero.intro">I’m in my first year of Digital Sciences at ENSEEIHT, in Toulouse, after two years of preparatory classes in Morocco. I like programming, modelling and working out what a signal is saying. Data and AI are where I want to go next.</p>
+          </div>
+          <div class="hero-links">
+            <a href="#projects"><span data-i18n="hero.ctaProjects">See my projects</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a href="assets/docs/CV_Ayoub_Lemcirdi_EN.pdf" data-cv target="_blank" rel="noopener"><span data-i18n="hero.ctaCv">Résumé (PDF)</span><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></a>
+            <a href="https://www.linkedin.com/in/ayoub-lemcirdi-72769b342/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
         </div>
       </div>
       <nav class="wrap overview" aria-label="Overview" data-i18n-aria="home.overview">
         <a class="overview-title" href="#projects"><h2 data-i18n="nav.projects">Projects</h2><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         <div class="showcase" id="showcase"></div>
-        <div class="tiles">
-          <a class="tile" href="#education">
-            <svg class="route" viewBox="0 0 320 170" aria-hidden="true"><path class="route-path" d="M70 138C84 78 150 34 246 38"/><path class="route-light" pathLength="100" d="M70 138C84 78 150 34 246 38"/><circle cx="70" cy="138" r="6"/><circle cx="246" cy="38" r="6"/><text x="84" y="144">Oujda</text><text x="246" y="68" text-anchor="middle">Toulouse</text></svg>
+        <div class="cells">
+          <a class="cell" href="#education">
             <h2 data-i18n="nav.education">Education</h2>
             <p data-i18n="home.path">ENSEEIHT since 2026, after two years of CPGE and a baccalauréat in mathematics.</p>
+            <ul class="mini">
+              <li><b>ENSEEIHT, Toulouse INP</b> <span data-i18n="edu.d1">Since 2026</span></li>
+              <li><b data-i18n="edu.t2">Scientific preparatory classes (CPGE)</b> <span data-i18n="edu.d2">2024 to 2026</span></li>
+              <li><b data-i18n="about.e2t">Management and logistics assistant</b> <span data-i18n="edu.d3">2024 to 2025</span></li>
+              <li><b data-i18n="edu.t3">Baccalauréat</b> <span>2024</span></li>
+            </ul>
           </a>
-          <a class="tile" href="#skills">
-            <span class="belts" aria-hidden="true"><span class="belt"><b>Python</b><b>C</b><b>C++</b><b>Java</b><b>Ada</b><b>Python</b><b>C</b><b>C++</b><b>Java</b><b>Ada</b></span><span class="belt"><b>SQL</b><b>MATLAB</b><b>NumPy</b><b>Git</b><b>Linux</b><b>SQL</b><b>MATLAB</b><b>NumPy</b><b>Git</b><b>Linux</b></span></span>
+          <a class="cell" href="#skills">
             <h2 data-i18n="nav.skills">Skills</h2>
             <p data-i18n="home.skills">Programming, scientific computing and everyday tools.</p>
+            <ul class="chips"><li>Python</li><li>C</li><li>C++</li><li>Java</li><li>Ada</li><li>SQL</li><li>MATLAB</li><li>NumPy</li><li>Git</li><li>GitHub</li><li>Linux</li><li>Windows</li></ul>
           </a>
-          <a class="tile tile-photo" href="#about">
+          <a class="cell cell-photo" href="#about">
             <h2 data-i18n="nav.about">About</h2>
             <p data-i18n="home.about">From Oujda to Toulouse: four languages, volleyball and what I’m curious about.</p>
           </a>
@@ -181,7 +190,7 @@
       <div class="court" id="court">
         <p class="court-text"><span data-i18n="ball.hint">A setter’s job: keep the ball up. Tap it.</span> <output id="ball-score"></output></p>
         <button type="button" class="ball" id="ball" aria-label="Hit the ball" data-i18n-aria="ball.label">
-          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#f4f1ef"/><g fill="none" stroke="#2a050d" stroke-width="3" stroke-linecap="round"><g transform="rotate(0 50 50)"><path d="M50 50C46 33 53 14 70 7"/><path d="M34.5 53C27 34 32 14 45 3.5"/><path d="M19 57C10 40 13 24 21 13"/></g><g transform="rotate(120 50 50)"><path d="M50 50C46 33 53 14 70 7"/><path d="M34.5 53C27 34 32 14 45 3.5"/><path d="M19 57C10 40 13 24 21 13"/></g><g transform="rotate(240 50 50)"><path d="M50 50C46 33 53 14 70 7"/><path d="M34.5 53C27 34 32 14 45 3.5"/><path d="M19 57C10 40 13 24 21 13"/></g></g></svg>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#f4f1ef"/><g fill="none" stroke="#080808" stroke-width="3" stroke-linecap="round"><g transform="rotate(0 50 50)"><path d="M50 50C46 33 53 14 70 7"/><path d="M34.5 53C27 34 32 14 45 3.5"/><path d="M19 57C10 40 13 24 21 13"/></g><g transform="rotate(120 50 50)"><path d="M50 50C46 33 53 14 70 7"/><path d="M34.5 53C27 34 32 14 45 3.5"/><path d="M19 57C10 40 13 24 21 13"/></g><g transform="rotate(240 50 50)"><path d="M50 50C46 33 53 14 70 7"/><path d="M34.5 53C27 34 32 14 45 3.5"/><path d="M19 57C10 40 13 24 21 13"/></g></g></svg>
         </button>
       </div>
       </div>
@@ -332,7 +341,7 @@
     <a href="#top" data-i18n="footer.top">Back to home</a>
   </footer>
 
-  <div class="curtain" id="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span><b></b></span></div>
+  <div class="curtain" id="curtain" aria-hidden="true"><span><b></b></span></div>
 
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="pd-title">
     <div class="pd-inner" id="pd-content"></div>

@@ -28,7 +28,7 @@ assets/img/, assets/fonts/ Portrait, figure TIPE, favicon, polices auto-héberg�
 - **Ajouter un projet** : ajouter un objet dans `assets/js/projects.js`. Catégories : `prog`, `ai`, `math`, `eng`.
   Un champ à `null` (difficultés, résultats, lien GitHub) s’affiche comme `[À compléter]`.
   Le champ `demo` est facultatif : il nomme une fonction de `assets/js/demos.js`.
-- **Couleurs** : changer `--accent` en haut de `assets/css/main.css` recolore les boutons et les accents ; le fond animé se règle dans `assets/js/field.js`.
+- **Couleurs** : changer `--accent` en haut de `assets/css/main.css` recolore les boutons et les traits, `--accent-ink` les textes rouges ; le fond animé se règle dans `assets/js/field.js`.
 - **CV** : remplacer les PDF dans `assets/docs/` en gardant les mêmes noms.
 - **Vidéo** : modifier `video-config.js`.
 

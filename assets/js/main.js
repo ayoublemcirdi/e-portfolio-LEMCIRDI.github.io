@@ -136,6 +136,7 @@
   /* ------------------------------------------------------------------
    * Projects: one tab each, with its demo
    * ------------------------------------------------------------------ */
+  function number(i) { return ('0' + (i + 1)).slice(-2); }
   function catLabel(c) { return I18N.CATEGORIES[state.lang][c]; }
 
   function rowHTML(p) {
@@ -164,14 +165,15 @@
   }
 
   function renderProjects() {
-    $('.tabs').innerHTML = PROJECTS.map(function (p) {
+    $('.tabs').innerHTML = PROJECTS.map(function (p, i) {
       return '<button type="button" role="tab" id="tab-' + esc(p.id) + '" aria-controls="row-' + esc(p.id) + '">' +
-        '<strong>' + esc(L(p.title)) + '</strong><span>' + esc(p.categories.map(catLabel).join(', ')) + '</span></button>';
+        '<span class="number" aria-hidden="true">' + number(i) + '</span><strong>' + esc(L(p.title)) + '</strong><span>' + esc(p.categories.map(catLabel).join(', ')) + '</span></button>';
     }).join('');
     $('#project-list').innerHTML = PROJECTS.map(rowHTML).join('');
-    $('#showcase').innerHTML = PROJECTS.map(function (p) {
-      return '<a class="show" href="#row-' + esc(p.id) + '">' + ((window.ART || {})[p.id] || '') +
-        '<strong>' + esc(L(p.title)) + '</strong><span>' + esc(L(p.label)) + '</span></a>';
+    $('#showcase').innerHTML = PROJECTS.map(function (p, i) {
+      return '<a class="show" href="#row-' + esc(p.id) + '"><span class="show-art">' + ((window.ART || {})[p.id] || '') + '</span>' +
+        '<span class="show-foot"><span class="number" aria-hidden="true">' + number(i) + '</span><span><strong>' + esc(L(p.title)) + '</strong><small>' + esc(L(p.label)) + '</small></span>' +
+        '<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>';
     }).join('');
     PROJECTS.forEach(function (p) {
       var demo = window.DEMOS && window.DEMOS[p.demo];
@@ -312,7 +314,7 @@
 
   /* ------------------------------------------------------------------
    * Pages: one .page visible at a time, chosen by the URL hash.
-   * Five strips cover the switch while the background glides to another place.
+   * A black panel edged in red slides over the old page, then uncovers the new one.
    * ------------------------------------------------------------------ */
   var pages = $$('.page');
   var turn = 0;
@@ -350,20 +352,25 @@
     var curtain = $('#curtain');
     if (reduceMotion || !curtain.animate) { finish(); return; }
 
-    var strips = $$('i', curtain);
     var title = $('b', curtain);
-    var play = function (el, from, to, duration, delay) {
-      return el.animate([{ transform: from }, { transform: to }], { duration: duration, delay: delay, easing: 'cubic-bezier(.7, 0, .2, 1)', fill: 'both' });
+    var main = $('#main');
+    var play = function (el, frames, duration, easing, delay) {
+      return el.animate(frames, { duration: duration, delay: delay || 0, easing: easing, fill: 'both' });
     };
-    curtain.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
+    var IN = 'cubic-bezier(.6, 0, .2, 1)', OUT = 'cubic-bezier(.65, 0, .15, 1)';
+    curtain.getAnimations({ subtree: true }).concat(main.getAnimations()).forEach(function (a) { a.cancel(); });
     curtain.classList.add('is-on');
     title.textContent = pageName(id);
-    play(title, 'translateY(110%)', 'none', 420, 170);
-    strips.map(function (s, i) { return play(s, 'translateY(101%)', 'none', 380, i * 40); }).pop().finished.then(function () {
+    play(title, [{ transform: 'translateY(105%)' }, { transform: 'none' }], 480, 'cubic-bezier(.2, .8, .2, 1)', 200);
+    play(main, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-70px)', opacity: .35 }], 520, IN);
+    play(curtain, [{ transform: 'translateY(101%)' }, { transform: 'none' }], 520, IN).finished.then(function () {
       if (mine !== turn) return null;
       finish();
-      play(title, 'none', 'translateY(-110%)', 320, 130);
-      return strips.map(function (s, i) { return play(s, 'none', 'translateY(-101%)', 460, 200 + i * 40); }).pop().finished;
+      play(title, [{ transform: 'none' }, { transform: 'translateY(-105%)' }], 380, IN, 170);
+      // Left without fill so that nothing inside the page stays in a transformed layer.
+      main.getAnimations().forEach(function (a) { a.cancel(); });
+      main.animate([{ transform: 'translateY(70px)' }, { transform: 'none' }], { duration: 820, delay: 170, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' });
+      return play(curtain, [{ transform: 'none' }, { transform: 'translateY(-101%)' }], 620, OUT, 170).finished;
     }).then(function () {
       if (mine === turn) curtain.classList.remove('is-on');
     }, function () { /* cancelled by a newer page change */ });
@@ -393,24 +400,14 @@
     else showPage(page.id, then);
   }
 
-  /* Home: name and portrait sit at different depths and follow the pointer.
-     Cards lean towards it and catch the light. */
+  /* Home: name and portrait sit at different depths and follow the pointer. */
   function initDepth() {
     if (reduceMotion || !window.matchMedia('(hover: hover)').matches) return;
     var stage = $('#stage');
     window.addEventListener('pointermove', function (e) {
-      if (state.page === 'top') {
-        stage.style.setProperty('--x', (e.clientX / window.innerWidth - 0.5).toFixed(3));
-        stage.style.setProperty('--y', (e.clientY / window.innerHeight - 0.5).toFixed(3));
-      }
-      var card = e.target.closest && e.target.closest('.show, .tile, .cta');
-      if (!card) return;
-      var box = card.getBoundingClientRect();
-      var x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
-      card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-      card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-      card.style.setProperty('--ry', ((x - 0.5) * 9).toFixed(2) + 'deg');
-      card.style.setProperty('--rx', ((0.5 - y) * 9).toFixed(2) + 'deg');
+      if (state.page !== 'top') return;
+      stage.style.setProperty('--x', (e.clientX / window.innerWidth - 0.5).toFixed(3));
+      stage.style.setProperty('--y', (e.clientY / window.innerHeight - 0.5).toFixed(3));
     }, { passive: true });
   }
 
