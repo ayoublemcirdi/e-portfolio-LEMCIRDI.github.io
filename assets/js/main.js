@@ -8,7 +8,7 @@
   var STORAGE_KEY = 'portfolio-lang';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var state = { lang: 'en', filter: 'all', say: null, openProject: null, lastFocus: null };
+  var state = { lang: 'en', page: 'top', project: null, say: null, openProject: null, lastFocus: null };
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -71,7 +71,7 @@
       el.setAttribute('aria-label', (lang === 'fr' && fr) ? fr : originalAria.get(el));
     });
 
-    document.title = ui('title');
+    setTitle();
     var desc = $('meta[name="description"]');
     if (desc) desc.setAttribute('content', ui('description'));
     $$('[data-cv]').forEach(function (a) { a.setAttribute('href', ui('cv')); });
@@ -131,29 +131,16 @@
     });
     window.matchMedia('(min-width: 861px)').addEventListener('change', function (mq) { if (mq.matches) setOpen(false); });
 
-    if (!('IntersectionObserver' in window)) return;
-    var links = $$('a[href^="#"]', nav);
-    var byId = {};
-    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        links.forEach(function (a) { a.removeAttribute('aria-current'); });
-        var link = byId[entry.target.id];
-        if (link) link.setAttribute('aria-current', 'true');
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(byId).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
 
   /* ------------------------------------------------------------------
-   * Projects: one row each, with its demo
+   * Projects: one tab each, with its demo
    * ------------------------------------------------------------------ */
   function catLabel(c) { return I18N.CATEGORIES[state.lang][c]; }
 
   function rowHTML(p) {
     return '' +
-      '<article class="project" id="row-' + esc(p.id) + '">' +
+      '<article class="project" id="row-' + esc(p.id) + '" role="tabpanel" aria-labelledby="tab-' + esc(p.id) + '">' +
         '<div class="project-text">' +
           '<p class="project-label">' + esc(L(p.label)) + ', ' + esc(p.year) + '</p>' +
           '<h3>' + esc(L(p.title)) + '</h3>' +
@@ -166,39 +153,45 @@
       '</article>';
   }
 
-  function matches(p) { return state.filter === 'all' || p.categories.indexOf(state.filter) > -1; }
-
-  function applyFilter() {
-    PROJECTS.forEach(function (p) { $('#row-' + p.id).hidden = !matches(p); });
-    $$('[data-filter]').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === state.filter));
+  function selectProject(id) {
+    state.project = id;
+    $$('.tabs [role="tab"]').forEach(function (tab) {
+      var on = tab.id === 'tab-' + id;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
     });
+    PROJECTS.forEach(function (p) { $('#row-' + p.id).hidden = p.id !== id; });
   }
 
   function renderProjects() {
-    var list = $('#project-list');
-    list.innerHTML = PROJECTS.map(rowHTML).join('');
+    $('.tabs').innerHTML = PROJECTS.map(function (p) {
+      return '<button type="button" role="tab" id="tab-' + esc(p.id) + '" aria-controls="row-' + esc(p.id) + '">' +
+        '<strong>' + esc(L(p.title)) + '</strong><span>' + esc(p.categories.map(catLabel).join(', ')) + '</span></button>';
+    }).join('');
+    $('#project-list').innerHTML = PROJECTS.map(rowHTML).join('');
+    $('#tile-projects').innerHTML = PROJECTS.map(function (p) {
+      return '<li><strong>' + esc(L(p.title)) + '</strong> <span>' + esc(L(p.label)) + '</span></li>';
+    }).join('');
     PROJECTS.forEach(function (p) {
       var demo = window.DEMOS && window.DEMOS[p.demo];
       if (demo) demo($('#row-' + p.id + ' .demo'), state.lang);
     });
-
-    // A category shows up here as soon as a project uses it.
-    var cats = Object.keys(I18N.CATEGORIES[state.lang]).filter(function (c) {
-      return PROJECTS.some(function (p) { return p.categories.indexOf(c) > -1; });
-    });
-    $('.filters').innerHTML = ['all'].concat(cats).map(function (c) {
-      return '<button type="button" data-filter="' + c + '">' + esc(c === 'all' ? ui('filterAll') : catLabel(c)) + '</button>';
-    }).join('');
-    applyFilter();
+    selectProject(state.project || PROJECTS[0].id);
   }
 
-  function initFilters() {
-    $('.filters').addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-filter]');
-      if (!btn) return;
-      state.filter = btn.getAttribute('data-filter');
-      smoothly(applyFilter);
+  function initTabs() {
+    var tabs = $('.tabs');
+    tabs.addEventListener('click', function (e) {
+      var tab = e.target.closest('[role="tab"]');
+      if (tab) smoothly(function () { selectProject(tab.id.slice(4)); });
+    });
+    tabs.addEventListener('keydown', function (e) {
+      var move = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!move) return;
+      e.preventDefault();
+      var ids = PROJECTS.map(function (p) { return p.id; });
+      selectProject(ids[(ids.indexOf(state.project) + move + ids.length) % ids.length]);
+      $('#tab-' + state.project).focus();
     });
   }
 
@@ -247,10 +240,10 @@
 
     var links = '<div class="pd-links">';
     (p.documents || []).forEach(function (d) {
-      links += '<a class="btn btn-dark-line" href="' + esc(d.href) + '" target="_blank" rel="noopener">' + esc(L(d.label)) + '<svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></a>';
+      links += '<a class="btn btn-line" href="' + esc(d.href) + '" target="_blank" rel="noopener">' + esc(L(d.label)) + '<svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></a>';
     });
     links += p.github
-      ? '<a class="btn btn-blue" href="' + esc(p.github) + '" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>' + esc(ui('github')) + '</a>'
+      ? '<a class="btn btn-accent" href="' + esc(p.github) + '" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>' + esc(ui('github')) + '</a>'
       : '<span class="todo">' + esc(ui('todoGithub')) + '</span>';
     links += '</div>';
 
@@ -289,6 +282,7 @@
       document.body.classList.add('no-scroll');
     }
     state.openProject = id;
+    selectProject(id);
     dialog.scrollTop = 0;
     $('.pd-inner', dialog).scrollTop = 0;
     var title = $('#pd-title');
@@ -302,7 +296,7 @@
     if (dialog.open) { if (typeof dialog.close === 'function') dialog.close(); else dialog.removeAttribute('open'); }
     document.body.classList.remove('no-scroll');
     if (location.hash.indexOf('#project-') === 0) {
-      history.replaceState(null, '', location.pathname + location.search);
+      history.replaceState(null, '', location.pathname + location.search + '#projects');
     }
     var link = $('.project-link[href="#project-' + id + '"]');
     (link || state.lastFocus || document.body).focus({ preventScroll: true });
@@ -316,27 +310,94 @@
   }
 
   /* ------------------------------------------------------------------
-   * Routing (hash)
+   * Pages: one .page visible at a time, chosen by the URL hash.
+   * A curtain in the accent colour covers the switch.
    * ------------------------------------------------------------------ */
-  function route() {
+  var pages = $$('.page');
+  var turn = 0;
+
+  function pageName(id) {
+    if (id === 'top') return ui('home');
+    return $('.nav a[href="#' + id + '"]').textContent;
+  }
+
+  function setTitle() {
+    document.title = state.page === 'top' ? ui('title') : pageName(state.page) + ' | Ayoub Lemcirdi';
+  }
+
+  function swap(id) {
+    state.page = id;
+    pages.forEach(function (p) { p.classList.toggle('is-active', p.id === id); });
+    $$('.nav a').forEach(function (a) {
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    setTitle();
+    window.dispatchEvent(new Event('resize')); // the timeline measures itself once visible
+  }
+
+  function showPage(id, then) {
+    var mine = ++turn;
+    if (id === state.page) { if (then) then(); else window.scrollTo({ top: 0 }); return; }
+    var finish = function () {
+      swap(id);
+      if (then) then();
+      else $('h1, h2', document.getElementById(id)).focus({ preventScroll: true });
+    };
+    var curtain = $('#curtain');
+    if (reduceMotion || !curtain.animate) { finish(); return; }
+
+    var order = pages.map(function (p) { return p.id; });
+    var side = order.indexOf(id) > order.indexOf(state.page) ? 1 : -1;
+    $('span', curtain).textContent = pageName(id);
+    curtain.getAnimations().forEach(function (a) { a.cancel(); });
+    curtain.animate(
+      [{ transform: 'translateX(' + side * 100 + '%)', visibility: 'visible' }, { transform: 'none', visibility: 'visible' }],
+      { duration: 300, easing: 'cubic-bezier(.6, 0, .3, 1)', fill: 'forwards' }
+    ).onfinish = function () {
+      if (mine !== turn) return;
+      finish();
+      curtain.animate(
+        [{ transform: 'none', visibility: 'visible' }, { transform: 'translateX(' + side * -100 + '%)', visibility: 'visible' }],
+        { duration: 420, delay: 90, easing: 'cubic-bezier(.6, 0, .2, 1)', fill: 'backwards' }
+      );
+      this.cancel();
+    };
+  }
+
+  function route(first) {
     var legacy = readLegacyHash();
     var hash = legacy ? '#' + legacy.target : location.hash;
     if (legacy) {
       if (legacy.lang !== state.lang) applyLang(legacy.lang);
       history.replaceState(null, '', location.pathname + location.search + hash);
     }
-    var m = hash.match(/^#project-([\w-]+)$/);
-    if (m) {
-      var target = document.getElementById('row-' + m[1]);
-      if (target && !state.openProject) target.scrollIntoView({ behavior: 'instant', block: 'start' });
-      openDialog(m[1]);
-      return;
+    if (hash === '#main') return;
+    var project = hash.match(/^#(project|row)-([\w-]+)$/);
+    if (project && !PROJECTS.some(function (p) { return p.id === project[2]; })) project = null;
+    var target = project ? $('#projects') : document.getElementById(hash.slice(1));
+    var page = (target && target.closest('.page')) || pages[0];
+    var then = null;
+    if (project) {
+      selectProject(project[2]);
+      if (project[1] === 'project') then = function () { openDialog(project[2]); };
+    } else if (target && target !== page) {
+      then = function () { target.scrollIntoView({ behavior: 'instant', block: 'start' }); };
     }
-    if (state.openProject) closeDialog();
-    if (legacy) {
-      var el = document.getElementById(legacy.target);
-      if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
-    }
+    if (state.openProject && !then) closeDialog();
+    if (first === true) { if (page.id !== state.page || page.id === 'top') swap(page.id); if (then) then(); }
+    else showPage(page.id, then);
+  }
+
+  /* Home: the name and the portrait drift apart slightly with the pointer. */
+  function initStage() {
+    var stage = $('#stage');
+    if (reduceMotion || !window.matchMedia('(hover: hover)').matches) return;
+    stage.addEventListener('pointermove', function (e) {
+      stage.style.setProperty('--x', (e.clientX / window.innerWidth - 0.5).toFixed(3));
+    });
+    stage.addEventListener('pointerleave', function () { stage.style.setProperty('--x', 0); });
   }
 
   /* ------------------------------------------------------------------
@@ -553,7 +614,8 @@
     applyLang(initialLang(legacy));
     initLangSwitch();
     initHeader();
-    initFilters();
+    initTabs();
+    initStage();
     initDialog();
     initVideo();
     initForm();
@@ -562,7 +624,7 @@
     initBall();
     initCopy();
     window.addEventListener('hashchange', route);
-    route();
+    route(true);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

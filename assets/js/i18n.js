@@ -6,6 +6,11 @@
  */
 window.I18N = {
   STATIC_FR: {
+    'home.path': 'L’ENSEEIHT depuis 2026, après deux ans de CPGE et un bac Sciences Mathématiques.',
+    'home.about': 'D’Oujda à Toulouse : quatre langues, le volley et ce qui m’intéresse.',
+    'home.contact': 'Je cherche un stage et une occasion d’étudier à l’étranger. Écrivez-moi.',
+    'next': 'Page suivante',
+    'pitch.title': 'En vidéo',
     'skip': 'Aller au contenu',
     'nav.projects': 'Projets',
     'nav.about': 'À propos',
@@ -13,7 +18,6 @@ window.I18N = {
     'nav.skills': 'Compétences',
     'nav.contact': 'Contact',
     'nav.menu': 'Menu',
-    'hero.hello': 'Bonjour, moi c’est',
     'hero.role': 'Élève-ingénieur | Informatique',
     'hero.intro': 'Je suis en première année de Sciences du Numérique à l’ENSEEIHT, à Toulouse, après deux ans de prépa au Maroc. J’aime programmer, modéliser et comprendre ce que raconte un signal. La suite, je la vois du côté des données et de l’IA.',
     'hero.ctaProjects': 'Voir mes projets',
@@ -27,8 +31,7 @@ window.I18N = {
     'interests.i3d': 'Transformer un phénomène physique en un signal qu’on peut mesurer et analyser. C’est le lien entre mon TIPE et mes cours d’aujourd’hui.',
     'interests.i4t': 'Modélisation et calcul scientifique',
     'interests.i4d': 'Utiliser les maths et la simulation MATLAB pour comprendre un système, du circuit électrique au capteur magnéto-optique.',
-    'projects.title': 'Des projets à essayer',
-    'projects.desc': 'Trois projets académiques. Chacun a une petite démo à manipuler et une fiche complète.',
+    'projects.desc': 'Choisissez un projet, essayez sa démo, puis lisez la fiche complète.',
     'about.title': 'D’Oujda à Toulouse',
     'about.p1': 'J’ai fait deux ans de prépa MPSI/MP au Maroc : beaucoup de maths, beaucoup de physique. En 2026, j’ai intégré l’ENSEEIHT (Toulouse INP), au département Sciences du Numérique, où j’étudie l’informatique, les télécommunications et le traitement du signal.',
     'about.p2': 'J’aimerais me spécialiser en Big Data et en intelligence artificielle, peut-être là où ils rencontrent la finance. J’apporte aussi une expérience du terrain, et l’esprit d’équipe que m’a donné le sport.',
@@ -39,7 +42,7 @@ window.I18N = {
     'about.l2': 'Français',
     'about.l3': 'Anglais',
     'about.l4': 'Allemand',
-    'edu.title': 'Formation et expérience',
+    'edu.title': 'Mes études et mon expérience, du plus récent au plus ancien.',
     'edu.d1': 'Depuis 2026',
     'edu.s1': 'Diplôme d’ingénieur en Sciences du Numérique (SN), Toulouse, France',
     'edu.b1': 'Première année : informatique, télécommunications et traitement du signal, dont l’algorithmique en Ada et le calcul numérique avec MATLAB.',
@@ -53,8 +56,7 @@ window.I18N = {
     'about.e2d': 'Je m’occupais des stocks, de l’inventaire des matières premières et du suivi des commandes, et j’aidais aux livraisons, en équipe et dans le respect des exigences de qualité. J’y ai gagné en organisation, en autonomie et en gestion du temps.',
     'edu.t3': 'Baccalauréat',
     'edu.s3': 'Sciences Mathématiques A, Lycée Omar Ibn Abdelaziz, Oujda, Maroc',
-    'skills.title': 'Compétences',
-    'skills.desc': 'Les langages et outils que j’utilise ou que j’apprends. Ceux qui sont soulignés mènent à un projet où je les ai utilisés.',
+    'skills.desc': 'Les langages et outils que j’utilise ou que j’apprends. Ceux en rouge mènent à un projet où je les ai utilisés.',
     'skills.g1': 'Programmation',
     'skills.g2': 'Calcul scientifique',
     'skills.g3': 'Outils et systèmes',
@@ -100,11 +102,11 @@ window.I18N = {
     'contact.message': 'Votre message',
     'contact.send': 'Préparer l’e-mail',
     'contact.hint': 'Votre messagerie s’ouvre avec le message prêt à envoyer.',
-    'footer.top': 'Haut de page'
+    'footer.top': 'Retour à l’accueil'
   },
 
   ATTR_FR: {
-    'projects.filterLabel': 'Filtrer les projets par catégorie',
+    'home.overview': 'Vue d’ensemble',
     'about.langLabel': 'Langues',
     'ball.label': 'Toucher le ballon'
   },
@@ -115,7 +117,7 @@ window.I18N = {
       description: 'Portfolio of Ayoub Lemcirdi, Digital Sciences engineering student at ENSEEIHT (Toulouse INP). Projects in Ada, MATLAB and scientific computing, skills, education and contact. Available in French and English.',
       cv: 'assets/docs/CV_Ayoub_Lemcirdi_EN.pdf',
       readCase: 'Read the full write-up',
-      filterAll: 'All',
+      home: 'Home',
       copied: 'Copied',
       passes: function (n, best) { return n + (n === 1 ? ' pass' : ' passes') + (best > n ? ', best ' + best : ''); },
       context: 'Context',
@@ -143,7 +145,7 @@ window.I18N = {
       description: 'Portfolio d’Ayoub Lemcirdi, élève-ingénieur en Sciences du Numérique à l’ENSEEIHT (Toulouse INP). Projets en Ada, MATLAB et calcul scientifique, compétences, formation et contact. Disponible en français et en anglais.',
       cv: 'assets/docs/CV_Ayoub_Lemcirdi_FR.pdf',
       readCase: 'Lire la fiche complète',
-      filterAll: 'Tous',
+      home: 'Accueil',
       copied: 'Copié',
       passes: function (n, best) { return n + (n > 1 ? ' passes' : ' passe') + (best > n ? ', record ' + best : ''); },
       context: 'Contexte',
