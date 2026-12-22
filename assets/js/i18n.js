@@ -102,8 +102,8 @@ window.I18N = {
     'contact.yourEmail': 'Votre e-mail',
     'contact.subject': 'Objet (facultatif)',
     'contact.message': 'Votre message',
-    'contact.send': 'Préparer l’e-mail',
-    'contact.hint': 'Votre messagerie s’ouvre avec le message prêt à envoyer.',
+    'contact.send': 'Envoyer le message',
+    'contact.hint': 'Il arrive directement dans ma boîte mail, via le service Web3Forms.',
     'footer.top': 'Retour à l’accueil'
   },
 
@@ -138,7 +138,10 @@ window.I18N = {
       prev: 'Previous project',
       next: 'Next project',
       formMissing: 'Please fill in your name, a valid email and a message.',
-      formOpened: 'Your email application should now open. If not, write directly to ayoublemcirdi1@gmail.com.',
+      formSending: 'Sending…',
+      formSent: 'Thank you, your message has been sent. I’ll reply by email.',
+      formFailed: 'I couldn’t confirm that your message was sent. Your text is still here:',
+      formFallback: 'send it from your email app',
       mailIntro: 'Message sent from the portfolio by',
       videoTitle: 'Ayoub Lemcirdi, video introduction'
     },
@@ -166,7 +169,10 @@ window.I18N = {
       prev: 'Projet précédent',
       next: 'Projet suivant',
       formMissing: 'Merci d’indiquer votre nom, un e-mail valide et un message.',
-      formOpened: 'Votre messagerie devrait s’ouvrir. Sinon, écrivez directement à ayoublemcirdi1@gmail.com.',
+      formSending: 'Envoi en cours…',
+      formSent: 'Merci, votre message est envoyé. Je vous répondrai par e-mail.',
+      formFailed: 'L’envoi n’a pas pu être confirmé. Votre texte est toujours là :',
+      formFallback: 'l’envoyer depuis votre messagerie',
       mailIntro: 'Message envoyé depuis le portfolio par',
       videoTitle: 'Ayoub Lemcirdi, vidéo de présentation'
     }

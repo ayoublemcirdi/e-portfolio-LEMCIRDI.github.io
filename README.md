@@ -10,6 +10,7 @@ index.html                 Toutes les pages (accueil, projets, à propos, parcou
 atelier.html               Espace de notes privé (non référencé, noindex)
 EPORTFOLIO-OUVRIR.html     Redirection vers index.html (ancien lien conservé)
 video-config.js            Source de la vidéo de présentation (YouTube ou MP4)
+contact-config.js          Clé Web3Forms du formulaire de contact
 assets/css/main.css        Tous les styles (variables de couleurs, typo, espacements en haut du fichier)
 assets/js/i18n.js          Traductions françaises + textes générés par le JavaScript (FR/EN)
 assets/js/projects.js      Données des projets (cartes + fiches détaillées)
@@ -31,6 +32,8 @@ assets/img/, assets/fonts/ Portrait, figure TIPE, favicon, polices auto-héberg�
 - **Couleurs** : changer `--accent` en haut de `assets/css/main.css` recolore les boutons et les accents ; le fond animé se règle dans `assets/js/field.js`.
 - **CV** : remplacer les PDF dans `assets/docs/` en gardant les mêmes noms.
 - **Vidéo** : modifier `video-config.js`.
+- **Formulaire de contact** : les messages passent par [Web3Forms](https://web3forms.com) et arrivent à l’adresse liée à la clé de `contact-config.js`.
+  Pour changer d’adresse, créer une autre clé et la coller dans ce fichier. Offre gratuite : 250 messages par mois.
 
 Les informations manquantes sont repérables avec la classe `todo` (rechercher `todo` ou `À compléter`).
 

@@ -576,7 +576,8 @@
   }
 
   /* ------------------------------------------------------------------
-   * Contact form → pre-filled email (static hosting, no backend)
+   * Contact form → Web3Forms (key in contact-config.js), which emails
+   * the message. If that fails, a pre-filled email is offered instead.
    * ------------------------------------------------------------------ */
   function initCopy() {
     var btn = $('#copy-mail');
@@ -591,12 +592,28 @@
     });
   }
 
+  function sendMessage(fields) {
+    if (!window.CONTACT_KEY) return Promise.reject(new Error('CONTACT_KEY is empty'));
+    var abort = new AbortController();
+    var timer = setTimeout(function () { abort.abort(); }, 15000);
+    return fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(Object.assign({ access_key: window.CONTACT_KEY }, fields)),
+      signal: abort.signal
+    }).then(function (res) { return res.json(); }).then(function (data) {
+      if (!data.success) throw new Error(data.message);
+    }).finally(function () { clearTimeout(timer); });
+  }
+
   function initForm() {
     var form = $('#contact-form');
     if (!form) return;
     var status = $('#form-status');
+    var sending = false;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (sending) return;
       var name = form.name.value.trim();
       var email = form.email.value.trim();
       var subject = form.subject.value.trim();
@@ -613,12 +630,28 @@
         if (first) first.focus();
         return;
       }
-      var body = message + '\n\n— ' + ui('mailIntro') + ' ' + name + ' <' + email + '>';
-      var href = 'mailto:ayoublemcirdi1@gmail.com?subject=' + encodeURIComponent(subject || 'Portfolio, ' + name) +
-        '&body=' + encodeURIComponent(body);
-      status.textContent = ui('formOpened');
-      status.className = 'form-status is-ok';
-      window.location.href = href;
+      subject = subject || 'Portfolio, ' + name;
+      sending = true;
+      status.textContent = ui('formSending');
+      status.className = 'form-status';
+      sendMessage({
+        name: name, email: email, subject: subject, message: message,
+        from_name: 'Portfolio'
+      }).then(function () {
+        form.reset();
+        status.textContent = ui('formSent');
+        status.className = 'form-status is-ok';
+      }, function (err) {
+        console.warn('Contact form:', err);
+        var body = message + '\n\n— ' + ui('mailIntro') + ' ' + name + ' <' + email + '>';
+        var link = document.createElement('a');
+        link.href = 'mailto:ayoublemcirdi1@gmail.com?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(body);
+        link.textContent = ui('formFallback');
+        status.textContent = ui('formFailed') + ' ';
+        status.appendChild(link);
+        status.className = 'form-status is-error';
+      }).then(function () { sending = false; });
     });
   }
 
