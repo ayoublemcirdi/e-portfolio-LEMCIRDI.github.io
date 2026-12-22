@@ -455,14 +455,14 @@
     function rest() { var b = bounds(); x = Math.min(x || b.w * 0.5, b.w); y = b.h; place(); }
 
     function step(now) {
-      var dt = Math.min(0.032, (now - last) / 1000), b = bounds();
+      var dt = Math.max(0, Math.min(0.032, (now - last) / 1000)), b = bounds();
       last = now;
       vy += GRAVITY * dt;
       x += vx * dt;
       y += vy * dt;
       if (x < 0 || x > b.w) { vx *= -0.8; x = Math.max(0, Math.min(b.w, x)); }
       if (y < 0) { y = 0; vy = Math.abs(vy) * 0.4; }
-      if (y >= b.h) {
+      if (y >= b.h && vy > 0) {
         y = b.h;
         if (score.passes) { score.passes = 0; showScore(); }
         vy = -Math.abs(vy) * 0.5;
