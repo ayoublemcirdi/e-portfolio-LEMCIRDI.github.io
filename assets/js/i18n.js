@@ -8,7 +8,9 @@ window.I18N = {
   STATIC_FR: {
     'home.path': 'L’ENSEEIHT depuis 2026, après deux ans de CPGE et un bac Sciences Mathématiques.',
     'home.about': 'D’Oujda à Toulouse : quatre langues, le volley et ce qui m’intéresse.',
-    'home.contact': 'Je cherche un stage et une occasion d’étudier à l’étranger. Écrivez-moi.',
+    'home.contact': 'Je cherche un stage et une occasion d’étudier à l’étranger.',
+    'home.skills': 'Programmation, calcul scientifique et outils du quotidien.',
+    'home.field': 'Le fond vient de mon TIPE : des fibres optiques, et votre curseur joue l’aimant.',
     'next': 'Page suivante',
     'pitch.title': 'En vidéo',
     'skip': 'Aller au contenu',

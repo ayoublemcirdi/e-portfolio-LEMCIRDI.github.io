@@ -169,8 +169,9 @@
         '<strong>' + esc(L(p.title)) + '</strong><span>' + esc(p.categories.map(catLabel).join(', ')) + '</span></button>';
     }).join('');
     $('#project-list').innerHTML = PROJECTS.map(rowHTML).join('');
-    $('#tile-projects').innerHTML = PROJECTS.map(function (p) {
-      return '<li><strong>' + esc(L(p.title)) + '</strong> <span>' + esc(L(p.label)) + '</span></li>';
+    $('#showcase').innerHTML = PROJECTS.map(function (p) {
+      return '<a class="show" href="#row-' + esc(p.id) + '">' + ((window.ART || {})[p.id] || '') +
+        '<strong>' + esc(L(p.title)) + '</strong><span>' + esc(L(p.label)) + '</span></a>';
     }).join('');
     PROJECTS.forEach(function (p) {
       var demo = window.DEMOS && window.DEMOS[p.demo];
@@ -311,7 +312,7 @@
 
   /* ------------------------------------------------------------------
    * Pages: one .page visible at a time, chosen by the URL hash.
-   * A curtain in the accent colour covers the switch.
+   * Five strips cover the switch while the background glides to another place.
    * ------------------------------------------------------------------ */
   var pages = $$('.page');
   var turn = 0;
@@ -325,8 +326,9 @@
     document.title = state.page === 'top' ? ui('title') : pageName(state.page) + ' | Ayoub Lemcirdi';
   }
 
-  function swap(id) {
+  function swap(id, first) {
     state.page = id;
+    window.FIELD.go(pages.findIndex(function (p) { return p.id === id; }), first);
     pages.forEach(function (p) { p.classList.toggle('is-active', p.id === id); });
     $$('.nav a').forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
@@ -348,22 +350,23 @@
     var curtain = $('#curtain');
     if (reduceMotion || !curtain.animate) { finish(); return; }
 
-    var order = pages.map(function (p) { return p.id; });
-    var side = order.indexOf(id) > order.indexOf(state.page) ? 1 : -1;
-    $('span', curtain).textContent = pageName(id);
-    curtain.getAnimations().forEach(function (a) { a.cancel(); });
-    curtain.animate(
-      [{ transform: 'translateX(' + side * 100 + '%)', visibility: 'visible' }, { transform: 'none', visibility: 'visible' }],
-      { duration: 300, easing: 'cubic-bezier(.6, 0, .3, 1)', fill: 'forwards' }
-    ).onfinish = function () {
-      if (mine !== turn) return;
-      finish();
-      curtain.animate(
-        [{ transform: 'none', visibility: 'visible' }, { transform: 'translateX(' + side * -100 + '%)', visibility: 'visible' }],
-        { duration: 420, delay: 90, easing: 'cubic-bezier(.6, 0, .2, 1)', fill: 'backwards' }
-      );
-      this.cancel();
+    var strips = $$('i', curtain);
+    var title = $('b', curtain);
+    var play = function (el, from, to, duration, delay) {
+      return el.animate([{ transform: from }, { transform: to }], { duration: duration, delay: delay, easing: 'cubic-bezier(.7, 0, .2, 1)', fill: 'both' });
     };
+    curtain.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
+    curtain.classList.add('is-on');
+    title.textContent = pageName(id);
+    play(title, 'translateY(110%)', 'none', 420, 170);
+    strips.map(function (s, i) { return play(s, 'translateY(101%)', 'none', 380, i * 40); }).pop().finished.then(function () {
+      if (mine !== turn) return null;
+      finish();
+      play(title, 'none', 'translateY(-110%)', 320, 130);
+      return strips.map(function (s, i) { return play(s, 'none', 'translateY(-101%)', 460, 200 + i * 40); }).pop().finished;
+    }).then(function () {
+      if (mine === turn) curtain.classList.remove('is-on');
+    }, function () { /* cancelled by a newer page change */ });
   }
 
   function route(first) {
@@ -386,18 +389,29 @@
       then = function () { target.scrollIntoView({ behavior: 'instant', block: 'start' }); };
     }
     if (state.openProject && !then) closeDialog();
-    if (first === true) { if (page.id !== state.page || page.id === 'top') swap(page.id); if (then) then(); }
+    if (first === true) { swap(page.id, true); if (then) then(); }
     else showPage(page.id, then);
   }
 
-  /* Home: the name and the portrait drift apart slightly with the pointer. */
-  function initStage() {
-    var stage = $('#stage');
+  /* Home: name and portrait sit at different depths and follow the pointer.
+     Cards lean towards it and catch the light. */
+  function initDepth() {
     if (reduceMotion || !window.matchMedia('(hover: hover)').matches) return;
-    stage.addEventListener('pointermove', function (e) {
-      stage.style.setProperty('--x', (e.clientX / window.innerWidth - 0.5).toFixed(3));
-    });
-    stage.addEventListener('pointerleave', function () { stage.style.setProperty('--x', 0); });
+    var stage = $('#stage');
+    window.addEventListener('pointermove', function (e) {
+      if (state.page === 'top') {
+        stage.style.setProperty('--x', (e.clientX / window.innerWidth - 0.5).toFixed(3));
+        stage.style.setProperty('--y', (e.clientY / window.innerHeight - 0.5).toFixed(3));
+      }
+      var card = e.target.closest && e.target.closest('.show, .tile, .cta');
+      if (!card) return;
+      var box = card.getBoundingClientRect();
+      var x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
+      card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      card.style.setProperty('--ry', ((x - 0.5) * 9).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', ((0.5 - y) * 9).toFixed(2) + 'deg');
+    }, { passive: true });
   }
 
   /* ------------------------------------------------------------------
@@ -615,7 +629,7 @@
     initLangSwitch();
     initHeader();
     initTabs();
-    initStage();
+    initDepth();
     initDialog();
     initVideo();
     initForm();

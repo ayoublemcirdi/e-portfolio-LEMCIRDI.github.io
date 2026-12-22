@@ -295,7 +295,7 @@
     function paint(values) {
       for (var i = 0; i < N; i++) for (var j = 0; j < N; j++) {
         var v = values[i][j] / 255; // colour map: black → red → white
-        var c = v < 0.5 ? mix([20, 18, 21], [242, 64, 47], v * 2) : mix([242, 64, 47], [255, 255, 255], v * 2 - 1);
+        var c = v < 0.5 ? mix([24, 5, 11], [214, 20, 48], v * 2) : mix([214, 20, 48], [255, 240, 238], v * 2 - 1);
         ctx.fillStyle = 'rgb(' + c + ')';
         ctx.fillRect(j * size, i * size, size, size);
       }

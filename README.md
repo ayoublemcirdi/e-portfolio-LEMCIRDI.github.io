@@ -14,7 +14,9 @@ assets/css/main.css        Tous les styles (variables de couleurs, typo, espacem
 assets/js/i18n.js          Traductions françaises + textes générés par le JavaScript (FR/EN)
 assets/js/projects.js      Données des projets (cartes + fiches détaillées)
 assets/js/demos.js         Démos interactives des projets (capteur Faraday, pile, matrice)
-assets/js/main.js          Langue, menu, filtres, fiches projet, frise, ballon, vidéo, formulaire
+assets/js/field.js         Fond animé (fibres optiques en WebGL), image fixe si l’appareil est lent
+assets/js/art.js           Illustrations animées des trois projets sur l’accueil
+assets/js/main.js          Langue, menu, changement de page, fiches projet, frise, ballon, vidéo, formulaire
 assets/docs/               CV FR/EN et rapport TIPE (PDF)
 assets/img/, assets/fonts/ Portrait, figure TIPE, favicon, polices auto-hébergées
 ```
@@ -26,7 +28,7 @@ assets/img/, assets/fonts/ Portrait, figure TIPE, favicon, polices auto-héberg�
 - **Ajouter un projet** : ajouter un objet dans `assets/js/projects.js`. Catégories : `prog`, `ai`, `math`, `eng`.
   Un champ à `null` (difficultés, résultats, lien GitHub) s’affiche comme `[À compléter]`.
   Le champ `demo` est facultatif : il nomme une fonction de `assets/js/demos.js`.
-- **Couleurs** : changer `--accent` en haut de `assets/css/main.css` recolore tout le site (sauf l’icône et la démo matrice).
+- **Couleurs** : changer `--accent` en haut de `assets/css/main.css` recolore les boutons et les accents ; le fond animé se règle dans `assets/js/field.js`.
 - **CV** : remplacer les PDF dans `assets/docs/` en gardant les mêmes noms.
 - **Vidéo** : modifier `video-config.js`.
 
